@@ -48,7 +48,20 @@ jobs:
       # PARO
       - name: Stop PARO manager
         run: |
-          kubectl scale deploy/paro-manager -n parov114 --replicas=0
+          kubectl scale deployment/paro-manager \
+            -n parov114 --replicas=0
+
+          echo "Esperando que paro-manager termine de detenerse..."
+
+          kubectl rollout status deployment/paro-manager \
+            -n parov114 \
+            --timeout=300s
+
+          kubectl wait \
+            --for=jsonpath='{.status.replicas}'=0 \
+            deployment/paro-manager \
+            -n parov114 \
+            --timeout=300s
 
       - name: Remove PARO workers
         run: |
@@ -60,7 +73,6 @@ jobs:
 
           kubectl delete sts,services,rs,pods \
             -n parov114 -l appType=DATASET_WORKER --ignore-not-found=true
-
       # TOTP
       - name: Stop TOTP
         run: |
