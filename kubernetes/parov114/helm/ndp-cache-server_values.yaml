@@ -1,5 +1,5 @@
 # -- Number of pods in NDP cache server.
-replicaCount: 3
+replicaCount: 1
 
 image:
   # -- NDP cache server container image registry.

@@ -1,5 +1,5 @@
 # -- Number of pods in TOTP server.
-replicaCount: 2
+replicaCount: 1
 
 image:
   # -- TOTP server container image registry.
