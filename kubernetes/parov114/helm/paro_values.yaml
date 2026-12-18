@@ -653,7 +653,7 @@ worker:
         cpu:
           face: 6
           iris: 1
-          fingerpalm: 18
+          fingerpalm: 8
           tattoo: 1
         # -- Extract worker memory resource limit [GiB].
         memory:
