@@ -564,14 +564,14 @@ worker:
     resources:
       requests:
         # -- (float) Dataset worker cpu resource request [cores].
-        cpu: 1
+        cpu: 4
         # -- (float) Dataset worker memory resource request [GiB].
-        memory: 3
+        memory: 8
       limits:
         # -- (float) Dataset worker cpu resource limit [cores].
-        cpu: 1
+        cpu: 4
         # -- (float) Dataset worker memory resource limit [GiB].
-        memory: 5
+        memory: 8
     pvc:
       # -- Minimum amount of storage size of persistent volume of dataset worker.
       storage: 100Gi
